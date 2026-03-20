@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html lang="pt-br">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="description" content="Uma aplicação ultra moderna de lista de tarefas com design futurista, efeitos 3D, glassmorphism e animações avançadas.">
+  <meta name="keywords" content="lista de tarefas, todo list, tarefas, produtividade, organizador, moderno, 3D">
+  <meta name="author" content="Lista de Tarefas Ultra Moderno">
+  <meta name="theme-color" content="#6366f1">
+  <meta name="color-scheme" content="dark light">
+  
+  <!-- Open Graph para Redes Sociais -->
+  <meta property="og:title" content="Lista de Tarefas Ultra Moderno - Design Futurista">
+  <meta property="og:description" content="Aplicação premium de lista de tarefas com efeitos 3D, glassmorphism e animações avançadas.">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 200 200'><defs><linearGradient id='grad' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%236366f1;stop-opacity:1' /><stop offset='100%' style='stop-color:%23ec4899;stop-opacity:1' /></linearGradient></defs><rect width='200' height='200' fill='url(%23grad)'/><text x='100' y='120' font-size='80' fill='white' text-anchor='middle' font-weight='bold'>✓</text></svg>">
+  
+  <!-- Favicon -->
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'><defs><linearGradient id='g' x1='0%' y1='0%' x2='100%' y2='100%'><stop offset='0%' style='stop-color:%236366f1;stop-opacity:1' /><stop offset='100%' style='stop-color:%23ec4899;stop-opacity:1' /></linearGradient></defs><rect width='100' height='100' fill='url(%23g)' rx='20'/><text y='75' font-size='75' fill='white' text-anchor='middle' x='50' font-weight='bold'>✓</text></svg>">
+  
+  <!-- Preload Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  
+  <title>Lista de Tarefas Ultra Moderno - Design Futurista 3D</title>
+  <link rel="stylesheet" href="style.css">
+  
+  <!-- Preload CSS -->
+  <link rel="preload" href="style.css" as="style">
+  
+  <style>
+    /* Prevenir FOUC */
+    html {
+      visibility: visible;
+      opacity: 1;
+    }
+  </style>
+</head>
+
+<body>
+  <!-- Skip to main content (Acessibilidade) -->
+  <a href="#main" class="skip-to-main" style="position: absolute; top: -40px; left: 0; background: #6366f1; color: white; padding: 8px; text-decoration: none; z-index: 100; border-radius: 0 0 8px 0;">Pular para o conteúdo principal</a>
+
+  <!-- Container Principal -->
+  <div class="container">
+    <!-- Header -->
+    <header role="banner">
+      <h1>📋 Lista de Tarefas</h1>
+    </header>
+
+    <!-- Main Content -->
+    <main id="main" role="main">
+      <!-- Input de Tarefa -->
+      <div role="region" aria-label="Adicionar nova tarefa">
+        <input 
+          type="text" 
+          id="tarefaInput" 
+          placeholder="Digite uma tarefa..."
+          aria-label="Campo para digitar nova tarefa"
+          autocomplete="off"
+          spellcheck="true"
+        >
+      </div>
+
+      <!-- Seção de Botões -->
+      <div class="botoes" role="group" aria-label="Ações da lista">
+        <button 
+          onclick="adicionarTarefa()" 
+          aria-label="Adicionar tarefa à lista"
+          type="button"
+        >
+          ➕ Adicionar
+        </button>
+        <button 
+          onclick="limparTarefas()" 
+          aria-label="Remover todas as tarefas"
+          type="button"
+        >
+          🗑️ Limpar Tudo
+        </button>
+      </div>
+
+      <!-- Lista de Tarefas -->
+      <ul 
+        id="listaTarefas" 
+        role="list"
+        aria-label="Lista de tarefas"
+      ></ul>
+    </main>
+
+   
+
+  <!-- Script -->
+  <script src="script.js" defer></script>
+
+  <!-- No Script Fallback -->
+  <noscript>
+    <style>
+      body::after {
+        content: 'Esta aplicação requer JavaScript para funcionar. Por favor, ative o JavaScript no seu navegador.';
+        display: block;
+        padding: 2rem;
+        background: linear-gradient(135deg, #ef4444 0%, #f97316 100%);
+        color: white;
+        border-radius: 8px;
+        margin: 2rem;
+        font-weight: 500;
+      }
+    </style>
+  </noscript>
+</body>
+</html>
